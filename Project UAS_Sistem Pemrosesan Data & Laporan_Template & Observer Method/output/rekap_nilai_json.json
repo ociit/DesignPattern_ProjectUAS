@@ -1,0 +1,47 @@
+[
+ {
+    "NRP": "3126640024",
+    "Nama": "Rasyid Ridho",
+    "Mata_Kuliah": "Pemodelan Perangkat Lunak",
+    "UTS": "90",
+    "UAS": "94",
+    "Nilai_Akhir": "92",
+    "Grade": "A"
+  },
+ {
+    "NRP": "3126640034",
+    "Nama": "Zhulva Priya Abhipraya",
+    "Mata_Kuliah": "Pemodelan Perangkat Lunak",
+    "UTS": "82",
+    "UAS": "86",
+    "Nilai_Akhir": "84",
+    "Grade": "AB"
+  },
+ {
+    "NRP": "3126640057",
+    "Nama": "Muhammad Bagas Prayogi",
+    "Mata_Kuliah": "Pemodelan Perangkat Lunak",
+    "UTS": "78",
+    "UAS": "80",
+    "Nilai_Akhir": "79",
+    "Grade": "B"
+  },
+ {
+    "NRP": "3126640002",
+    "Nama": "Andi Pratama",
+    "Mata_Kuliah": "Pemodelan Perangkat Lunak",
+    "UTS": "88",
+    "UAS": "92",
+    "Nilai_Akhir": "90",
+    "Grade": "A"
+  },
+ {
+    "NRP": "3126640014",
+    "Nama": "Dewi Lestari",
+    "Mata_Kuliah": "Pemodelan Perangkat Lunak",
+    "UTS": "70",
+    "UAS": "74",
+    "Nilai_Akhir": "72",
+    "Grade": "BC"
+  }
+]

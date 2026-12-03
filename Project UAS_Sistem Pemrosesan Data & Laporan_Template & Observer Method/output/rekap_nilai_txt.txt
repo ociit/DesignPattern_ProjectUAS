@@ -1,0 +1,9 @@
+=================================================================================================
+NRP        | Nama                   | Mata_Kuliah               | UTS | UAS | Nilai_Akhir | Grade
+-------------------------------------------------------------------------------------------------
+3126640024 | Rasyid Ridho           | Pemodelan Perangkat Lunak | 90  | 94  | 92          | A    
+3126640034 | Zhulva Priya Abhipraya | Pemodelan Perangkat Lunak | 82  | 86  | 84          | AB   
+3126640057 | Muhammad Bagas Prayogi | Pemodelan Perangkat Lunak | 78  | 80  | 79          | B    
+3126640002 | Andi Pratama           | Pemodelan Perangkat Lunak | 88  | 92  | 90          | A    
+3126640014 | Dewi Lestari           | Pemodelan Perangkat Lunak | 70  | 74  | 72          | BC   
+=================================================================================================
