@@ -1,6 +1,8 @@
 package autoreport.exporter;
 
 import autoreport.observer.ExportObserver;
+import autoreport.observer.ReportEventManager;
+import autoreport.observer.ReportSubscriber;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -9,8 +11,27 @@ import java.util.List;
 
 public abstract class ReportExporter {
     private final List<ExportObserver> observers = new ArrayList<>();
+    private ReportEventManager eventManager = new ReportEventManager();
 
-    // Manajemen Observer (Publihser)
+    // Manajemen Observer (Publisher)
+    public void setEventManager(ReportEventManager eventManager) {
+        if (eventManager != null) {
+            this.eventManager = eventManager;
+        }
+    }
+
+    public ReportEventManager getEventManager() {
+        return eventManager;
+    }
+
+    public void subscribe(String eventType, ReportSubscriber subscriber) {
+        eventManager.subscribe(eventType, subscriber);
+    }
+
+    public void unsubscribe(String eventType, ReportSubscriber subscriber) {
+        eventManager.unsubscribe(eventType, subscriber);
+    }
+
     public void addObserver(ExportObserver observer) {
         observers.add(observer);
     }
@@ -20,9 +41,15 @@ public abstract class ReportExporter {
     }
 
     protected void notifyObservers(String reportTitle, boolean isSuccess, String message) {
+        notifyObservers(reportTitle, null, isSuccess, message);
+    }
+
+    protected void notifyObservers(String reportTitle, String filePath, boolean isSuccess, String message) {
+        String format = getFileExtension();
         for (ExportObserver observer : observers) {
-            observer.onExportCompleted(reportTitle, getFileExtension(), isSuccess, message);
+            observer.onExportCompleted(reportTitle, format, isSuccess, message);
         }
+        eventManager.notifySubscribers(format.toUpperCase(), reportTitle, format, filePath, isSuccess, message);
     }
 
     // -- Urutan langkah Utama (Template Method)
@@ -40,11 +67,11 @@ public abstract class ReportExporter {
             String savedPath = saveToFile(reportTitle, formattedContent);
 
             // Langkah 4: memberitahu semua observer bahwa ekspor SUKSES
-            notifyObservers(reportTitle, true, "File berhasil dibuat di: " + savedPath);
+            notifyObservers(reportTitle, savedPath, true, "File berhasil dibuat di: " + savedPath);
         
         } catch (Exception e) {
             // Langkah 4 (Alternatif): Beri tahu semua Observer bahwa ekspor GAGAL
-            notifyObservers(reportTitle, false, "Terjadi kesalahan: " + e.getMessage());
+            notifyObservers(reportTitle, null, false, "Terjadi kesalahan: " + e.getMessage());
         }
     }
 
